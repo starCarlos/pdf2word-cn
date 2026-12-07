@@ -1,4 +1,4 @@
-# pdf2word
+# pdf2word-cn
 
 **把 Word 导出的 PDF 还原成真正能编辑的 Word**：段落还是段落、表格还是表格，着重号、下划线填空、页眉横线、答题空白和原分页都在。顺带覆盖日常的 PDF / 图片 / Office 互转和合并拆分，一条命令、本地运行、不用 Docker。
 
@@ -61,12 +61,12 @@ pdf2word 按 PDF 里每个字的坐标、字体、字号、颜色和渲染方式
 ## 安装
 
 ```bash
-pip install git+https://github.com/starCarlos/pdf2word
+pip install git+https://github.com/starCarlos/pdf2word-cn
 # 或者用 pipx 装成独立命令
-pipx install git+https://github.com/starCarlos/pdf2word
+pipx install git+https://github.com/starCarlos/pdf2word-cn
 ```
 
-需要 Python ≥ 3.9。`office2pdf` 和 `--check` 需要 [LibreOffice](https://www.libreoffice.org/)（其他功能不需要）；不在默认位置时用环境变量 `PDF2WORD_SOFFICE` 指定 `soffice` 路径。
+装好后的命令是 `pdf2word`，Python 里 `import pdf2word`。需要 Python ≥ 3.9。`office2pdf` 和 `--check` 需要 [LibreOffice](https://www.libreoffice.org/)（其他功能不需要）；不在默认位置时用环境变量 `PDF2WORD_SOFFICE` 指定 `soffice` 路径。
 
 ## 用法
 
