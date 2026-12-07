@@ -1,6 +1,6 @@
 # pdf2word-cn
 
-**把 Word 导出的 PDF 还原成真正能编辑的 Word**：段落还是段落、表格还是表格，着重号、下划线填空、页眉横线、答题空白和原分页都在。顺带覆盖日常的 PDF / 图片 / Office 互转和合并拆分，一条命令、本地运行、不用 Docker。
+**把 Word 导出的 PDF 还原成能编辑的 Word**：学习单、讲义、试卷改字不用重排——段落还是段落、表格还是表格，着重号、下划线填空、页眉横线、答题空白和原分页都在。顺带覆盖日常的 PDF / 图片 / Office 互转和合并拆分，本地一条命令，不用 Docker。
 
 > Turn Word-exported PDFs back into *editable* .docx — real paragraphs and tables, Chinese emphasis marks (着重号), fill-in blanks, headers and original page breaks — plus everyday PDF/image/Office conversions and page operations. Local CLI + Python API, MIT licensed.
 
@@ -13,7 +13,7 @@
 把 PDF 转成 Word，常见的开源方案有两类：
 
 - **LibreOffice 导入**：[Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF)、[ConvertX](https://github.com/C4illin/ConvertX) 的 PDF 转 Word 都调用它。它把每一行字放进一个绝对定位的**浮动文本框**，看起来和原件一样，但一改字就错位，也不会自动换行，表格也不是表格。
-- **[pdf2docx](https://github.com/ArtifexSoftware/pdf2docx)**：会重建段落和表格，但已停止维护（要锁旧版 PyMuPDF 才能跑），在中文文档上常见行距被撑大、页数膨胀，着重号变成一串"．"字符，下划线填空丢失。
+- **[pdf2docx](https://github.com/ArtifexSoftware/pdf2docx)**：会重建段落和表格，思路最接近。2024 年 1 月后停更，2026 年 2 月起由 Artifex 连发 0.5.9–0.5.13（改为 MIT，要求 PyMuPDF ≥ 1.26.7，不再需要锁旧版），同时注明不再积极维护、交给社区。下面表里的数字测的是 0.5.8：中文文档上常见行距被撑大、页数膨胀，着重号变成一串"．"字符，下划线填空丢失；0.5.13 没有重测，这些结论只对 0.5.8 成立。
 
 pdf2word 按 PDF 里每个字的坐标、字体、字号、颜色和渲染方式重新排版，目标是：**打开就能改，改完排版不乱，打印出来和原件一样**。
 
@@ -33,7 +33,7 @@ pdf2word 按 PDF 里每个字的坐标、字体、字号、颜色和渲染方式
 
 两份真实的中文教学文档（学习单 2 页、课堂实录 5 页；涉及版权，不随仓库提供）：
 
-| | **pdf2word** | pdf2docx | LibreOffice 导入 |
+| | **pdf2word** | pdf2docx 0.5.8 | LibreOffice 导入 |
 |---|---|---|---|
 | 页数 | **2 → 2，5 → 5** | 2 → 3，5 → 9 | 2 → 2（117 个浮动对象） |
 | 文字一致度* | **98.8%，100%** | — | — |
