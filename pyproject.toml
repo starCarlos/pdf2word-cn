@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2word"
+version = "0.1.0"
+description = "PDF 转可编辑 Word：保留中文版式（着重号、下划线填空、表格、页眉、原分页），附 PDF/图片/Office 格式互转"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "starCarlos"}]
+keywords = ["pdf", "docx", "word", "pdf-to-word", "chinese", "converter"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Chinese (Simplified)",
+  "Topic :: Office/Business",
+  "Topic :: Text Processing",
+]
+dependencies = [
+  "pdfplumber>=0.10",
+  "pypdfium2>=4.20",
+  "python-docx>=1.0",
+  "pillow>=9",
+  "img2pdf>=0.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "reportlab>=4,<4.3"]
+
+[project.scripts]
+pdf2word = "pdf2word.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/starCarlos/pdf2word"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
